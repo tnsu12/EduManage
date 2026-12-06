@@ -24,6 +24,12 @@ const sendAuthResponse = (res, status, user) =>
     user: publicUser(user),
   });
 
+// Tells the Login page whether the first admin still needs to be created
+export const getSetupStatus = asyncHandler(async (req, res) => {
+  const userCount = await User.countDocuments();
+  res.json({ success: true, setupRequired: userCount === 0 });
+});
+
 // Creates the very first admin. Allowed only while no users exist.
 export const setupAdmin = asyncHandler(async (req, res) => {
   if ((await User.countDocuments()) > 0) {

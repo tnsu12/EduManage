@@ -504,3 +504,11 @@ th {
   background: #fee2e2;
   color: #991b1b;
 }
+.login-loading {
+  color: #fff;
+}
+
+.hint {
+  font-size: 0.85rem;
+  margin-top: -6px;
+}
