@@ -8,10 +8,13 @@ const emptyForm = {
   admissionNumber: "",
   gender: "Male",
   phone: "",
+  class: "",
 };
 
 export default function Students() {
   const { data: students, loading, error, reload } = useApi("/students");
+  const classes = useApi("/classes");
+
   const [form, setForm] = useState(emptyForm);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
@@ -25,10 +28,13 @@ export default function Students() {
     setSaving(true);
     setMessage("");
 
+    const payload = { ...form };
+    if (!payload.class) delete payload.class;
+
     try {
-      await api.post("/students", form);
+      await api.post("/students", payload);
       setForm(emptyForm);
-      reload();
+      await reload();
     } catch (err) {
       setMessage(err.message);
     } finally {
@@ -44,7 +50,7 @@ export default function Students() {
 
     try {
       await api.remove(`/students/${student._id}`);
-      reload();
+      await reload();
     } catch (err) {
       setMessage(err.message);
     }
@@ -60,11 +66,22 @@ export default function Students() {
           <input name="lastName" placeholder="Last name" value={form.lastName} onChange={handleChange} required />
           <input name="admissionNumber" placeholder="Admission no. (e.g. EDU-002)" value={form.admissionNumber} onChange={handleChange} required />
           <input name="phone" placeholder="Phone" value={form.phone} onChange={handleChange} />
+
           <select name="gender" value={form.gender} onChange={handleChange}>
             <option>Male</option>
             <option>Female</option>
             <option>Other</option>
           </select>
+
+          <select name="class" value={form.class} onChange={handleChange}>
+            <option value="">No class yet</option>
+            {classes.data.map((schoolClass) => (
+              <option key={schoolClass._id} value={schoolClass._id}>
+                {schoolClass.name}
+              </option>
+            ))}
+          </select>
+
           <button className="btn" type="submit" disabled={saving}>
             {saving ? "Saving..." : "Add student"}
           </button>
@@ -88,6 +105,7 @@ export default function Students() {
               <tr>
                 <th>Name</th>
                 <th>Admission no.</th>
+                <th>Class</th>
                 <th>Gender</th>
                 <th>Status</th>
                 <th></th>
@@ -98,6 +116,7 @@ export default function Students() {
                 <tr key={student._id}>
                   <td>{student.firstName} {student.lastName}</td>
                   <td>{student.admissionNumber}</td>
+                  <td>{student.class?.name || "Unassigned"}</td>
                   <td>{student.gender}</td>
                   <td>{student.status}</td>
                   <td>

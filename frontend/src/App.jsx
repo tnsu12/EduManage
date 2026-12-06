@@ -3,21 +3,21 @@ import Sidebar from "./components/Sidebar";
 import Header from "./components/Header";
 import Dashboard from "./pages/Dashboard";
 import Students from "./pages/Students";
+import Teachers from "./pages/Teachers";
+import Classes from "./pages/Classes";
 import Attendance from "./pages/Attendance";
 import Results from "./pages/Results";
 import Login from "./pages/Login";
 import { getStoredUser, saveSession, clearSession } from "./auth";
 
-const pages = { Dashboard, Students, Attendance, Results };
-
-function ComingSoon({ name }) {
-  return (
-    <section className="card">
-      <h2>{name}</h2>
-      <p className="muted">This section is planned for the next version.</p>
-    </section>
-  );
-}
+const pages = {
+  Dashboard,
+  Students,
+  Teachers,
+  Classes,
+  Attendance,
+  Results,
+};
 
 export default function App() {
   const [user, setUser] = useState(getStoredUser);
@@ -44,7 +44,7 @@ export default function App() {
     return <Login onLogin={handleLogin} />;
   }
 
-  const Page = pages[page];
+  const Page = pages[page] || Dashboard;
 
   return (
     <div className="dashboard-layout">
@@ -54,7 +54,7 @@ export default function App() {
         <Header title={page} user={user} />
 
         <section className="dashboard-content">
-          {Page ? <Page /> : <ComingSoon name={page} />}
+          <Page />
         </section>
       </main>
     </div>
