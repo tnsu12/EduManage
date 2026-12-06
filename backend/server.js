@@ -4,7 +4,9 @@ import dotenv from "dotenv";
 
 import connectDB from "./config/db.js";
 import { notFoundHandler, errorHandler } from "./middleware/errorHandler.js";
+import { protect } from "./middleware/authMiddleware.js";
 
+import authRoutes from "./routes/authRoutes.js";
 import studentRoutes from "./routes/studentRoutes.js";
 import teacherRoutes from "./routes/teacherRoutes.js";
 import classRoutes from "./routes/classRoutes.js";
@@ -26,11 +28,12 @@ app.get("/api/health", (req, res) => {
   res.json({ success: true, status: "OK", application: "EduManage" });
 });
 
-app.use("/api/students", studentRoutes);
-app.use("/api/teachers", teacherRoutes);
-app.use("/api/classes", classRoutes);
-app.use("/api/attendance", attendanceRoutes);
-app.use("/api/results", resultRoutes);
+app.use("/api/auth", authRoutes);
+app.use("/api/students", protect, studentRoutes);
+app.use("/api/teachers", protect, teacherRoutes);
+app.use("/api/classes", protect, classRoutes);
+app.use("/api/attendance", protect, attendanceRoutes);
+app.use("/api/results", protect, resultRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);

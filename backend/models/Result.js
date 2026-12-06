@@ -3,7 +3,7 @@ import mongoose from "mongoose";
 const resultSchema = new mongoose.Schema(
   {
     student: { type: mongoose.Schema.Types.ObjectId, ref: "Student", required: true },
-    class: { type: mongoose.Schema.Types.ObjectId, ref: "Class", required: true },
+    class: { type: mongoose.Schema.Types.ObjectId, ref: "Class" },
     subject: { type: String, required: true, trim: true },
     examType: { type: String, required: true, trim: true },
     marksObtained: { type: Number, required: true, min: 0 },

@@ -19,7 +19,7 @@ const menuItems = [
   { name: "Results", icon: FileText },
 ];
 
-export default function Sidebar({ active, onNavigate }) {
+export default function Sidebar({ active, onNavigate, onLogout }) {
   return (
     <aside className="sidebar">
       <div className="sidebar-brand">
@@ -48,7 +48,7 @@ export default function Sidebar({ active, onNavigate }) {
           <Settings size={20} />
           <span>Settings</span>
         </button>
-        <button type="button" className="menu-item">
+        <button type="button" className="menu-item" onClick={onLogout}>
           <LogOut size={20} />
           <span>Logout</span>
         </button>

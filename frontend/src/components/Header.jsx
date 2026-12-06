@@ -1,11 +1,11 @@
 import { Bell, Search, UserCircle } from "lucide-react";
 
-export default function Header({ title }) {
+export default function Header({ title, user }) {
   return (
     <header className="header">
       <div className="header-title">
         <h2>{title}</h2>
-        <p>Welcome back, Administrator!</p>
+        <p>Welcome back, {user.name}!</p>
       </div>
 
       <div className="header-actions">
@@ -22,8 +22,8 @@ export default function Header({ title }) {
         <div className="admin-profile">
           <UserCircle size={35} />
           <div>
-            <strong>Admin</strong>
-            <small>Administrator</small>
+            <strong>{user.name}</strong>
+            <small>{user.role === "admin" ? "Administrator" : "Teacher"}</small>
           </div>
         </div>
       </div>
